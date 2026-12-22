@@ -57,7 +57,7 @@
 		     NuGet release builds override this to cargo cross (see nuget.yml) so published binaries
 		     keep cargo-cross's older glibc baseline. Other targets always require cargo-cross. -->
 		<CargoBuildCommand Condition="'$(RuntimeIdentifier)' == 'linux-x64'">cargo</CargoBuildCommand>
-		<CargoBuildCommand Condition="'$(RuntimeIdentifier)' != 'linux-x64'">cargo cross</CargoBuildCommand>
+		<CargoBuildCommand Condition="'$(RuntimeIdentifier)' != 'linux-x64'">cargo zigbuild</CargoBuildCommand>
 	</PropertyGroup>
 
 	<Target Condition="'$(RuntimeIdentifier)' != ''" Name="rustc" BeforeTargets="PreBuildEvent">
