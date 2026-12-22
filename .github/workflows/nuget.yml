@@ -41,16 +41,18 @@ jobs:
           dotnet-version: 10.0.x
       - name: Install cross-compilation tools (Linux)
         if: matrix.os == 'ubuntu-latest'
-        run: cargo install cargo-cross --git https://github.com/zijiren233/cargo-cross
+        run: |
+          sudo apt install zig
+          cargo install cargo-zigbuild
       - name: Restore workloads
         run: dotnet workload restore
       - name: Build for x64
         # The Linux assets project defaults to host `cargo` for linux-x64; release builds pin
-        # cargo-cross so the published .so keeps its historical glibc baseline (2.28) rather
+        # cargo-zigbuild so the published .so keeps its historical glibc baseline (2.28) rather
         # than linking against the runner's newer host toolchain.
-        run: dotnet build N0.IrohNet.NativeAssets.${{ env.PACKAGE_ID_OS }} --framework net10.0 --runtime ${{ env.RUNTIME_ID_OS }}-x64 -p:CargoBuildCommand="cargo cross"
+        run: dotnet build N0.IrohNet.NativeAssets.${{ env.PACKAGE_ID_OS }} --framework net10.0 --runtime ${{ env.RUNTIME_ID_OS }}-x64 -p:CargoBuildCommand="cargo zigbuild"
       - name: Build for ARM64
-        run: dotnet build N0.IrohNet.NativeAssets.${{ env.PACKAGE_ID_OS }} --framework net10.0 --runtime ${{ env.RUNTIME_ID_OS }}-arm64 -p:CargoBuildCommand="cargo cross"
+        run: dotnet build N0.IrohNet.NativeAssets.${{ env.PACKAGE_ID_OS }} --framework net10.0 --runtime ${{ env.RUNTIME_ID_OS }}-arm64 -p:CargoBuildCommand="cargo zigbuild"
       - name: Create NuGet package (native)
         run: dotnet pack N0.IrohNet.NativeAssets.${{ env.PACKAGE_ID_OS }} --output build/
       - name: Create NuGet package (managed)
