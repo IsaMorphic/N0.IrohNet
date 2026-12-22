@@ -55,9 +55,11 @@ jobs:
         run: dotnet build N0.IrohNet.NativeAssets.${{ env.PACKAGE_ID_OS }} --framework net10.0 --runtime ${{ env.RUNTIME_ID_OS }}-arm64 -p:CargoBuildCommand="cargo zigbuild"
       - name: Create NuGet package (native)
         run: dotnet pack N0.IrohNet.NativeAssets.${{ env.PACKAGE_ID_OS }} --output build/
-      - name: Create NuGet package (managed)
+      - name: Create NuGet packages (managed)
         if: matrix.os == 'windows-latest'
-        run: dotnet pack N0.IrohNet -p:IsNuGetBuild=true --output build/
+        run: |
+          dotnet pack N0.IrohNet -p:IsNuGetBuild=true --output build/
+          dotnet pack N0.IrohNet.Safe --output build/
       - name: NuGet login (OIDC → temp API key)
         uses: NuGet/login@v1
         id: login
